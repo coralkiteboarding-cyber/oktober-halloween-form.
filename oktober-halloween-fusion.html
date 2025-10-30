@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Oktober × Halloween:Fusion — RSVP</title>
+  <style>
+    :root{--bg:#f7f8fb;--card:#fff;--accent:#2b6cb0;--muted:#6b7280}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;margin:0;background:var(--bg);color:#111}
+    .wrap{max-width:720px;margin:36px auto;padding:28px}
+    .card{background:var(--card);border-radius:12px;padding:0 0 28px 0;box-shadow:0 6px 20px rgba(15,23,42,0.08)}
+    h1{margin:0 0 8px;font-size:20px}
+    p.lead{margin:0 0 18px;color:var(--muted)}
+    .meta{font-size:13px;color:var(--muted);margin-bottom:18px}
+    label{display:block;font-weight:600;margin:14px 0 8px}
+    input[type=text], input[type=email], select, .radio-group{width:100%;padding:12px;border:1px solid #e6e9ef;border-radius:8px;font-size:15px}
+    .options{display:flex;gap:8px;flex-wrap:wrap}
+    .option{background:#f3f4f6;padding:8px 12px;border-radius:999px;border:1px solid transparent;cursor:pointer}
+    .small{font-size:13px;color:var(--muted);margin-top:6px}
+    .actions{display:flex;gap:10px;margin-top:18px}
+    button{padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:600}
+    button.primary{background:var(--accent);color:#fff}
+    button.ghost{background:transparent;border:1px solid #d1d5db}
+    footer{margin-top:12px;font-size:12px;color:var(--muted)}
+    .required{color:#e11d48;margin-left:6px}
+    .header-img{width:100%;height:auto;border-radius:12px 12px 0 0;margin-bottom:0;display:block}
+    .content{padding:28px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <img src="event-banner.png" alt="Event group photo" class="header-img" />
+      <div class="content">
+        <h1>Oktober × Halloween:Fusion</h1>
+        <p class="lead">OktoberFest * Halloween Fusion is a vibrant event brought to you by Strathmore University German Club and Kenyatta University German Club. Fill this RSVP / lead form to secure your spot.</p>
+        <div class="meta">
+          <div><strong>Date:</strong> Friday, 31 October 2025</div>
+          <div><strong>Time:</strong> 10:00 AM — 9:00 PM</div>
+          <div><strong>Venue:</strong> Mwiko Gardens, Eldama Ravine Road</div>
+          <div style="margin-top:8px"><strong>Payment Method via Mpesa:</strong> Send money to <strong>0791994926</strong></div>
+        </div>
+
+        <form id="leadForm" onsubmit="handleSubmit(event)">
+          <label for="fullName">What is your Full Name? <span class="required">*</span></label>
+          <input id="fullName" name="fullName" type="text" required placeholder="Your answer" />
+
+          <label for="email">What is your Email Address ? <span class="required">*</span></label>
+          <input id="email" name="email" type="email" required placeholder="you@example.com" />
+
+          <label for="whatsapp">What is your WhatsApp Phone number? <span class="required">*</span></label>
+          <input id="whatsapp" name="whatsapp" type="text" inputmode="tel" required placeholder="+2547XXXXXXXX" />
+
+          <label>What’s your Outfit Plan? <span class="required">*</span></label>
+          <div class="options" role="radiogroup" aria-labelledby="outfitLabel">
+            <label class="option"><input type="radio" name="outfit" value="Halloween Spooky" required /> Halloween Spooky</label>
+            <label class="option"><input type="radio" name="outfit" value="Dirndl or Lederhosen (Oktoberfest frenzy)" /> Dirndl or Lederhosen (Oktoberfest frenzy)</label>
+            <label class="option"><input type="radio" name="outfit" value="Not much of a Dressup." /> Not much of a Dressup.</label>
+          </div>
+
+          <label>Which University are you from? <span class="required">*</span></label>
+          <select name="university" required>
+            <option value="">Select...</option>
+            <option>Strathmore German Club</option>
+            <option>Kenyatta University German Club</option>
+            <option>Alumni</option>
+            <option>Oxford German Istitute</option>
+            <option>Other</option>
+          </select>
+
+          <label for="mpesaCode">Mpesa Payment Code <span class="required">*</span></label>
+          <input id="mpesaCode" name="mpesaCode" type="text" required placeholder="Enter MPESA transaction code" />
+
+          <div class="actions">
+            <button type="submit" class="primary">Submit</button>
+            <button type="button" class="ghost" onclick="document.getElementById('leadForm').reset()">Clear form</button>
+          </div>
+
+          <footer>
+            Never submit passwords through forms.
+          </footer>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function handleSubmit(e){
+      e.preventDefault();
+      const f = document.getElementById('leadForm');
+      const data = Object.fromEntries(new FormData(f).entries());
+      const subject = encodeURIComponent('Oktober×Halloween: RSVP - ' + (data.fullName||'No name'));
+      const body = encodeURIComponent(
+        'Full Name: '+(data.fullName||'')+'\n'+
+        'Email: '+(data.email||'')+'\n'+
+        'WhatsApp: '+(data.whatsapp||'')+'\n'+
+        'Outfit: '+(data.outfit||'')+'\n'+
+        'University: '+(data.university||'')+'\n'+
+        'Mpesa Payment Code: '+(data.mpesaCode||'')+'\n\n' +
+        'Paid to MPESA: 0791994926'
+      );
+      window.location.href = 'mailto:organizer@example.com?subject='+subject+'&body='+body;
+      alert('Thank you! Your response has been prepared for sending via email.\nIf you prefer, copy the details and send to the event organiser.');
+    }
+  </script>
+</body>
+</html>
